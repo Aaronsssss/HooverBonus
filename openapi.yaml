@@ -1,0 +1,309 @@
+openapi: 3.0.3
+info:
+  title: HooverBonus API
+  version: "1.0.0"
+  description: API for managing basic employees data and their performance records.
+
+tags:
+  - name: Employees
+    description: Operations on employees
+  - name: Performance Records
+    description: Yearly performance records for an employee
+
+paths:
+  /employees:
+    get:
+      tags: [Employees]
+      summary: Get all employees
+      responses:
+        "200":
+          description: A list of employees
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+    post:
+      tags: [Employees]
+      summary: Create a new employee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Employee'
+      responses:
+        "201":
+          description: Employee created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        "400":
+          $ref: '#/components/responses/BadRequest'
+
+  /employees/{id}:
+    parameters:
+      - $ref: '#/components/parameters/employeeId'
+    get:
+      tags: [Employees]
+      summary: Get an employee by id
+      responses:
+        "200":
+          description: Employee found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        "404":
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: [Employees]
+      summary: Update an existing employee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Employee'
+      responses:
+        "200":
+          description: Employee updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "404":
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Employees]
+      summary: Delete an employee
+      responses:
+        "204":
+          description: Employee deleted (no content)
+        "404":
+          $ref: '#/components/responses/NotFound'
+
+  /employees/{id}/PerformanceRecords:
+    parameters:
+      - $ref: '#/components/parameters/employeeId'
+    get:
+      tags: [Performance Records]
+      summary: Get all performance records for an employee
+      responses:
+        "200":
+          description: Array of performance records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PerformanceRecord'
+        "404":
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Performance Records]
+      summary: Create a performance record for an employee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PerformanceRecord'
+      responses:
+        "201":
+          description: Performance record created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformanceRecord'
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "404":
+          $ref: '#/components/responses/NotFound'
+
+  /employees/{id}/PerformanceRecords/{year}:
+    parameters:
+      - $ref: '#/components/parameters/employeeId'
+      - $ref: '#/components/parameters/year'
+    get:
+      tags: [Performance Records]
+      summary: Get performance record for an employee for a specific year
+      responses:
+        "200":
+          description: Performance record found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformanceRecord'
+        "404":
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: [Performance Records]
+      summary: Update performance record for a specific year
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PerformanceRecord'
+      responses:
+        "200":
+          description: Performance record updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformanceRecord'
+        "400":
+          $ref: '#/components/responses/BadRequest'
+        "404":
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Performance Records]
+      summary: Delete performance record for a specific year
+      responses:
+        "204":
+          description: Performance record deleted (no content)
+        "404":
+          $ref: '#/components/responses/NotFound'
+
+components:
+  parameters:
+    employeeId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Employee identifier
+    year:
+      name: year
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int32
+      description: Year of Performance Record
+
+  responses:
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  schemas:
+    Employee:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: integer
+          example: 12
+        firstName:
+          type: string
+          example: "John"
+        lastName:
+          type: string
+          example: "Smith"
+        dob:
+          type: string
+          format: date
+          example: "1982-11-15"
+        hireDate:
+          type: string
+          format: date
+          example: "2018-01-01"
+        supervisor:
+          type: string
+          example: "Michael Moore"
+        department:
+          type: string
+          example: "Sales"
+
+    PerformanceRecord:
+      type: object
+      required:
+        - year
+      properties:
+        employeeId:
+          type: integer
+          example: 12
+        year:
+          type: integer
+          example: 2025
+        leadership:
+          type: object
+          properties:
+            supervisor:
+              type: integer
+              example: 4
+            peer:
+              type: integer
+              example: 4
+        openness:
+          type: object
+          properties:
+            supervisor:
+              type: integer
+              example: 4
+            peer:
+              type: integer
+              example: 3
+        behaviour:
+          type: object
+          properties:
+            supervisor:
+              type: integer
+              example: 4
+            peer:
+              type: integer
+              example: 4
+        attitude:
+          type: object
+          properties:
+            supervisor:
+              type: integer
+              example: 4
+            peer:
+              type: integer
+              example: 4
+        communication:
+          type: object
+          properties:
+            supervisor:
+              type: integer
+              example: 5
+            peer:
+              type: integer
+              example: 5
+        integrity:
+          type: object
+          properties:
+            supervisor:
+              type: integer
+              example: 4
+            peer:
+              type: integer
+              example: 4
+
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 404
+        message:
+          type: string
+          example: "Employee not found"

@@ -7,6 +7,7 @@ const logger = require('morgan');
 const indexRouter = require('./routes/index');
 const usersRouter = require('./routes/users');
 const employeesRouter = require('./routes/employees');
+const performancerecordsRouter = require('./routes/performancerecords');
 
 const app = express();
 
@@ -22,7 +23,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-app.use('/employees', employeesRouter);
+app.use('/employee', employeesRouter);
+app.use('/performancerecords', performancerecordsRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
