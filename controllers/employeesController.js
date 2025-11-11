@@ -2,8 +2,13 @@ exports.getEmployee = async (req, res, next) => {
     try {
         //TODO: DB Request instead of hard coded
         let employee = {
-            name: "Max Mustermann",
-            id: req.params.id
+            id: req.params.id,
+            firstname: "Max",
+            lastname: "Mustermann",
+            dob: "1982-11-15",
+            hireDate: "2018-01-01",
+            supervisor: "Michael Moore",
+            department: "Sales",
         };
         res.json(employee);
     } catch (err) {
@@ -15,13 +20,23 @@ exports.getAllEmployees = async (req, res, next) => {
 
     //TODO: DB Request instead of hard coded
     let employee1 = {
-        name: "Max Mustermann",
-        id: 1
+        id: req.params.id,
+        firstname: "Max",
+        lastname: "Mustermann",
+        dob: "1982-11-15",
+        hireDate: "2018-01-01",
+        supervisor: "Michael Moore",
+        department: "Sales",
     };
     let employee2 = {
-        name: "Erika Musterfrau",
-        id: 2
-    }
+        id: req.params.id,
+        firstname: "Erika",
+        lastname: "Mustermann",
+        dob: "1990-01-01",
+        hireDate: "2019-01-01",
+        supervisor: "Michael Moore",
+        department: "Sales",
+    };
     res.json([employee1, employee2]);
 
 };
